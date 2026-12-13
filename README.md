@@ -11,6 +11,16 @@ recommendations.
 > missing values, mixed date formats). The same pipeline works unchanged
 > on a real Kaggle dataset with matching column names.
 
+## 📊 Dashboard preview
+
+![E-Commerce Sales Dashboard](assets/dashboard.svg)
+
+*One-page view of the dashboard: KPI cards, monthly sales vs profit,
+channel mix, category and region performance, and top products by profit.
+For the interactive version, run `streamlit run src/dashboard.py` or open
+[`outputs/dashboard.html`](outputs/dashboard.html). Regenerate this preview
+any time with `python src/build_dashboard_image.py`.*
+
 ## Business questions
 
 1. How are sales and profit trending, and how big is the festive season?
@@ -21,7 +31,7 @@ recommendations.
 
 ## Tools
 
-- **Python** — pandas (cleaning), Plotly (charts), Streamlit (interactive dashboard)
+- **Python** — pandas (cleaning), Plotly + matplotlib (charts), Streamlit (interactive dashboard)
 - **SQL** — SQLite: schema, views, CTEs, window functions (`LAG`, `RANK`, `PARTITION BY`)
 - **Output** — standalone HTML dashboard + CSV result tables + insights report
 
@@ -51,6 +61,59 @@ recommendations.
 
 Full findings with recommendations: [`outputs/insights.md`](outputs/insights.md)
 
+## 📋 Output
+
+Sample results from the SQL analysis (full tables in [`outputs/`](outputs/)):
+
+**Category performance** — Beauty earns the most profit; Electronics earns
+the most revenue:
+
+| Category | Orders | Sales | Profit | Margin | Avg discount |
+|---|---:|---:|---:|---:|---:|
+| Beauty | 2,882 | ₹47.8 L | ₹24.2 L | 50.6% | 15.0% |
+| Sports | 1,845 | ₹61.0 L | ₹19.0 L | 31.2% | 18.3% |
+| Electronics | 863 | ₹1.89 Cr | ₹19.0 L | 10.0% | 12.4% |
+| Home & Kitchen | 1,581 | ₹73.5 L | ₹18.7 L | 25.5% | 19.7% |
+| Fashion | 1,805 | ₹56.1 L | ₹12.4 L | 22.1% | 32.0% |
+
+**Discount impact** — margin collapses above 30% discount:
+
+| Discount band | Orders | Profit margin | Loss-making orders |
+|---|---:|---:|---:|
+| 0% | 308 | 23.8% | 0 |
+| 1–10% | 1,584 | 25.7% | 0 |
+| 11–20% | 3,093 | 23.3% | 12 |
+| 21–30% | 2,500 | 20.7% | 27 |
+| 30%+ | 1,491 | 8.9% | 171 |
+
+**Channel share of sales** — Mobile App is taking over:
+
+| Year | Mobile App | Website | Marketplace |
+|---|---:|---:|---:|
+| 2023 | 33.9% | 28.9% | 37.2% |
+| 2024 | 47.8% | 30.1% | 22.1% |
+| 2025 | 56.0% | 29.3% | 14.7% |
+
+**Top 5 products by profit:**
+
+| Product | Category | Orders | Sales | Profit |
+|---|---|---:|---:|---:|
+| Perfume | Beauty | 335 | ₹15.0 L | ₹8.3 L |
+| Smartwatch | Electronics | 173 | ₹26.9 L | ₹5.1 L |
+| Vitamin C Serum | Beauty | 630 | ₹7.6 L | ₹4.5 L |
+| Hair Dryer | Beauty | 391 | ₹12.6 L | ₹4.5 L |
+| Air Fryer | Home & Kitchen | 193 | ₹23.6 L | ₹4.4 L |
+
+**Region performance** — South is the largest market:
+
+| Region | Orders | Sales | Profit | Margin |
+|---|---:|---:|---:|---:|
+| South | 2,653 | ₹1.26 Cr | ₹27.3 L | 21.7% |
+| West | 2,232 | ₹1.00 Cr | ₹22.6 L | 22.5% |
+| North | 1,840 | ₹93.7 L | ₹19.5 L | 20.8% |
+| East | 1,311 | ₹61.9 L | ₹14.2 L | 22.9% |
+| Central | 940 | ₹45.7 L | ₹9.7 L | 21.3% |
+
 ## How to run
 
 ```bash
@@ -71,6 +134,8 @@ streamlit run src/dashboard.py
 ecommerce-sales-dashboard/
 ├── run_project.py              # runs every step in order
 ├── requirements.txt
+├── assets/
+│   └── dashboard.svg               # dashboard preview shown above
 ├── data/
 │   ├── raw_ecommerce_sales.csv     # messy input (9,090 rows)
 │   ├── clean_ecommerce_sales.csv   # cleaned output (8,976 rows)
@@ -84,7 +149,8 @@ ecommerce-sales-dashboard/
 │   ├── build_database.py           # Step 3: load into SQLite
 │   ├── analysis.py                 # Step 4: SQL analysis + insights
 │   ├── dashboard.py                # Step 5: Streamlit dashboard
-│   └── build_html_dashboard.py     # Step 5 alt: standalone HTML
+│   ├── build_html_dashboard.py     # Step 5 alt: standalone HTML
+│   └── build_dashboard_image.py    # Step 6: README dashboard preview
 └── outputs/
     ├── dashboard.html
     ├── insights.md
