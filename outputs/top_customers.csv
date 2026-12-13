@@ -1,0 +1,11 @@
+customer_id,customer_segment,city,orders,lifetime_sales,lifetime_profit
+CUST-1262,Consumer,Lucknow,13,353140.0,46120.0
+CUST-2433,Consumer,Bengaluru,41,333376.0,67511.0
+CUST-1050,Consumer,Mumbai,16,316418.0,45388.0
+CUST-0300,Consumer,Ahmedabad,7,290526.0,44798.0
+CUST-1425,Corporate,Kolkata,3,276816.0,32382.0
+CUST-0480,Consumer,Chennai,25,274658.0,-3480.0
+CUST-0551,Consumer,Bengaluru,7,272418.0,36586.0
+CUST-0173,Home Office,Hyderabad,6,262626.0,40736.0
+CUST-2094,Consumer,Lucknow,1,261284.0,39193.0
+CUST-0184,Consumer,Lucknow,6,258911.0,18863.0

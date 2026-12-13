@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated database (rebuild with: python run_project.py)
+data/*.db
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

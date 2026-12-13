@@ -1,0 +1,6 @@
+payment_method,orders,return_rate_pct
+Cash on Delivery,1186,16.7
+UPI,4107,6.6
+Net Banking,537,6.3
+Credit Card,1860,5.9
+Debit Card,1286,5.6
